@@ -173,7 +173,7 @@ lazy val core = project
     name := "unused-proto",
     description := "find unused proto",
     libraryDependencies ++= Seq(
-      "io.github.argonaut-io" %% "argonaut" % "6.3.13",
+      "io.github.argonaut-io" %% "argonaut" % "6.3.14",
       "org.scala-sbt" %% "io" % "1.13.6",
       "org.scalameta" %% "parsers" % "4.17.4",
     )
