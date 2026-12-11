@@ -103,16 +103,7 @@ lazy val plugin = projectMatrix
     description := "find unused proto sbt plugin",
     scriptedLaunchOpts ++= Seq[(String, String)](
       ("plugin.version", version.value),
-      (
-        "scalapb.version", {
-          scalaBinaryVersion.value match {
-            case "2.12" =>
-              scalapb.revision
-            case "3" =>
-              "1.0.0-alpha.6"
-          }
-        }
-      ),
+      ("scalapb.version", scalapb.revision),
     ).map { case (k, v) =>
       s"-D${k}=${v}"
     },
