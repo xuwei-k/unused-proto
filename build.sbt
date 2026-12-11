@@ -60,7 +60,7 @@ val commonSettings = Def.settings(
 )
 
 // for scala-steward
-val scalapb = "com.thesamet.scalapb" %% "scalapb-runtime" % "0.11.21" % "runtime"
+val scalapb = "com.thesamet.scalapb" %% "scalapb-runtime" % "0.11.22" % "runtime"
 
 lazy val unusedProtoRoot = rootProject.autoAggregate.settings(
   commonSettings,
@@ -103,38 +103,17 @@ lazy val plugin = projectMatrix
     description := "find unused proto sbt plugin",
     scriptedLaunchOpts ++= Seq[(String, String)](
       ("plugin.version", version.value),
-      (
-        "scalapb.version", {
-          scalaBinaryVersion.value match {
-            case "2.12" =>
-              scalapb.revision
-            case "3" =>
-              "1.0.0-alpha.6"
-          }
-        }
-      ),
+      ("scalapb.version", scalapb.revision),
     ).map { case (k, v) =>
       s"-D${k}=${v}"
     },
     scriptedBufferLog := false,
     sbtPlugin := true,
     libraryDependencies ++= Seq(
-      "com.thesamet.scalapb" %% "protoc-bridge" % "0.9.12",
+      "com.thesamet.scalapb" %% "protoc-bridge" % "0.10.0",
       "com.google.protobuf" % "protobuf-java" % "3.25.9",
     ),
-    libraryDependencies += {
-      val v = (pluginCrossBuild / sbtBinaryVersion).value match {
-        case "1.0" =>
-          "1.0.8"
-        case "2" =>
-          "1.1.0-RC2"
-      }
-      Defaults.sbtPluginExtra(
-        "com.thesamet" % "sbt-protoc" % v,
-        (pluginCrossBuild / sbtBinaryVersion).value,
-        (update / scalaBinaryVersion).value,
-      )
-    },
+    addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0"),
     name := "unused-proto-plugin",
     moduleName := "unused-proto-plugin",
   )
