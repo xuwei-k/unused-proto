@@ -60,7 +60,7 @@ val commonSettings = Def.settings(
 )
 
 // for scala-steward
-val scalapb = "com.thesamet.scalapb" %% "scalapb-runtime" % "0.11.22" % "runtime"
+val scalapb = "com.thesamet.scalapb" %% "scalapb-runtime" % "1.0.0" % "runtime"
 
 lazy val unusedProtoRoot = rootProject.autoAggregate.settings(
   commonSettings,
