@@ -261,34 +261,39 @@ object FindUnusedProto {
         file = file,
       ).isEmpty
     }
-    Option.when(conf.git && new File(base, ".git").isDirectory && notExternal) {
-      val commitDateTime = Process(
-        Seq(
-          "git",
-          "log",
-          "-1",
-          "--format=%cd",
-          "--date=iso8601-strict",
-          s"-L${startLine + 1},${endLine + 1}:${file.getCanonicalPath}"
-        ),
-        Some(base)
-      ).lazyLines_!.head
-      val commitHash = Process(
-        Seq(
-          "git",
-          "log",
-          "-1",
-          "--format=%H",
-          s"-L${startLine + 1},${endLine + 1}:${file.getCanonicalPath}"
-        ),
-        Some(base)
-      ).lazyLines_!.head
+    Option
+      .when(conf.git && new File(base, ".git").isDirectory && notExternal) {
+        val commitDateTime = Process(
+          Seq(
+            "git",
+            "log",
+            "-1",
+            "--format=%cd",
+            "--date=iso8601-strict",
+            s"-L${startLine + 1},${endLine + 1}:${file.getCanonicalPath}"
+          ),
+          Some(base)
+        ).lazyLines_!.headOption
+        val commitHash = Process(
+          Seq(
+            "git",
+            "log",
+            "-1",
+            "--format=%H",
+            s"-L${startLine + 1},${endLine + 1}:${file.getCanonicalPath}"
+          ),
+          Some(base)
+        ).lazyLines_!.headOption
 
-      GitInfo(
-        date = ZonedDateTime.parse(commitDateTime),
-        commit = commitHash
-      )
-    }
+        for {
+          date <- commitDateTime
+          commit <- commitHash
+        } yield GitInfo(
+          date = ZonedDateTime.parse(date),
+          commit = commit
+        )
+      }
+      .flatten
   }
 
   private def unusedMethods(conf: UnusedProtoInput, namesInScala: Map[String, Int]): (List[String], List[Result]) = {

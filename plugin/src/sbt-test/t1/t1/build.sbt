@@ -40,4 +40,6 @@ TaskKey[Unit]("checkGitInfo") := {
   ).flatten.filter(_.gitInfo.exists(_.commit.nonEmpty)).map(_.name).toSet
   val expect = Set("RpcMethodName1", "RpcMethodName3", "Enum1", "A", "Symlink")
   assert(names == expect, names)
+  val untracked = x.messages.find(_.name == "Untracked")
+  assert(untracked.exists(_.gitInfo.isEmpty), untracked)
 }
