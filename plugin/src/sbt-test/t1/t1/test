@@ -12,6 +12,7 @@ $ exec git config --local user.name "unused-proto-test"
 $ exec git add -- src/
 $ exec git add -- symlink-dir/
 $ exec git commit -am init
+$ copy-file untracked.proto src/main/protobuf/untracked.proto
 
 > clean
 > set libraryDependencies += "io.grpc" % "grpc-services" % scalapb.compiler.Version.grpcJavaVersion % "protobuf-src"
